@@ -1,4 +1,4 @@
-
+﻿
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import joblib
@@ -8,7 +8,7 @@ import re
 from text_analyzer import analyze_text
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, origins=["http://localhost:5173", "http://127.0.0.1:5173", "https://text-mind-ai-xq8b.vercel.app"])
 
 MODEL_PATH = "mood_model.pkl"
 
@@ -464,3 +464,4 @@ def analyze():
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
+
